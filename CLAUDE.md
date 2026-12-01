@@ -13,7 +13,7 @@ Hugo version is pinned in `.env` (currently 0.171.0, extended variant with Dart 
 
 ## Deployment
 
-Deployment happens automatically via GitHub Actions (`.github/workflows/publish.yaml`) on every push. It builds with `hugo --minify` and deploys via rsync using SSH secrets (`DEPLOY_KEY`, `DEPLOY_HOST_IP`, `DEPLOY_USER`, `DEPLOY_PATH`).
+Deployment happens automatically via GitHub Actions (`.github/workflows/publish.yaml`) on every push to `main`; pull requests run the build only (no deploy). It builds with `hugo --minify` and deploys via rsync using SSH secrets (`DEPLOY_KEY`, `DEPLOY_HOST_IP`, `DEPLOY_USER`, `DEPLOY_PATH`).
 
 The `Makefile` contains an older manual deploy path (SCP to `eldraine`) that is likely superseded by the CI/CD pipeline.
 

@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+  pull_request:
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -33,19 +34,23 @@ jobs:
         TZ: 'Europe/Prague'
       run: hugo --minify
     - name: Save Hugo Cache
+      if: github.event_name == 'push'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: /tmp/hugo_cache
         key: ${{ runner.os }}-hugomod-${{ hashFiles('**/go.sum') }}
 
     - name: Install SSH Key
+      if: github.event_name == 'push'
       uses: shimataro/ssh-key-action@87a8f067114a8ce263df83e9ed5c849953548bc3 # v2.8.1
       with:
         key: ${{ secrets.DEPLOY_KEY }}
         known_hosts: 'placeholder'
 
     - name: Adding Known Hosts
+      if: github.event_name == 'push'
       run: ssh-keyscan -H ${{ secrets.DEPLOY_HOST_IP }} >> ~/.ssh/known_hosts
 
     - name: Deploy with rsync
+      if: github.event_name == 'push'
       run: rsync -avz --delete ./public/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST_IP }}:${{ secrets.DEPLOY_PATH }}
