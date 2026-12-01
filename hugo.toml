@@ -1,6 +1,6 @@
 # Site settings
 baseURL = "https://petr.muller.dev"
-languageCode = "en-US"
+locale = "en-US"
 title = "Petr Muller | Software Craftsman"
 theme = "hugo-split-theme"
 disableKinds = ["section", "taxonomy", "term", "RSS", "sitemap"]

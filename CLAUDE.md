@@ -9,7 +9,7 @@ hugo server        # Serve locally at localhost:1313
 hugo --minify      # Build to public/
 ```
 
-Hugo version is pinned in `.env` (currently 0.155.3, extended variant with Dart Sass).
+Hugo version is pinned in `.env` (currently 0.171.0, extended variant with Dart Sass).
 
 ## Deployment
 
